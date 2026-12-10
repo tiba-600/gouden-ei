@@ -1,0 +1,68 @@
+.home {
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  padding: 24px 20px;
+  background: radial-gradient(circle at 50% 0%, #fff7dd 0%, var(--kleur-achtergrond) 65%);
+  overflow-x: hidden;
+}
+
+.homeInhoud {
+  width: 100%;
+  max-width: 430px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.homeLabel {
+  display: inline-block;
+  margin: 0 0 16px;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background-color: var(--kleur-groen-licht);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.homeTitel {
+  margin: 0 0 24px;
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1.15;
+  overflow-wrap: break-word;
+}
+
+.homeKiki {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 24px;
+}
+
+.homeKikiAfbeelding {
+  width: 260px;
+  max-width: 100%;
+  height: auto;
+  animation: kikiHuppel 2.4s ease-in-out infinite;
+}
+
+.homeTekst {
+  margin: 0 0 28px;
+  font-size: 20px;
+  color: var(--kleur-tekst-zacht);
+}
+
+.homeOuders {
+  margin: 20px 0 0;
+  font-size: 15px;
+  color: var(--kleur-tekst-zacht);
+}
+
+@keyframes kikiHuppel {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@media (max-width: 360px) {
+  .homeTitel { font-size: 28px; }
+  .homeKikiAfbeelding { width: 210px; }
+}

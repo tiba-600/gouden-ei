@@ -1,0 +1,277 @@
+.reg {
+  position: relative;
+  min-height: 100dvh;
+  padding: 32px 20px 190px;
+  overflow-x: clip;
+  background-color: var(--kleur-achtergrond);
+}
+
+/* Versiering: boomtakken boven, boerderij onder */
+
+.regBoomtakken {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  width: 100%;
+  height: 150px;
+  background-image: url("/boomtakken.png");
+  background-repeat: no-repeat;
+  background-position: center top;
+  background-size: 100% auto;
+  pointer-events: none;
+}
+
+.regLandschap {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  z-index: 1;
+  width: 100%;
+  height: 170px;
+  background-image: url("/boerder.png");
+  background-repeat: no-repeat;
+  background-position: center bottom;
+  background-size: cover;
+  pointer-events: none;
+}
+
+.regInhoud {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+  max-width: 430px;
+  margin: 0 auto;
+}
+
+/* Bovenste gedeelte */
+
+.regKop {
+  padding-top: 15px;
+  text-align: center;
+}
+
+.regStap {
+  display: inline-block;
+  margin: 0 0 16px;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background-color: var(--kleur-groen-licht);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.regKuiken {
+  display: block;
+  width: 140px;
+  height: auto;
+  margin: 0 auto 12px;
+}
+
+.regTitel {
+  position: relative;
+  z-index: 0;
+  max-width: 360px;
+  margin: 0 auto 12px;
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.regTitel::after {
+  content: "";
+  position: absolute;
+  right: 15%;
+  bottom: 2px;
+  left: 15%;
+  z-index: -1;
+  height: 12px;
+  border-radius: 50%;
+  background-color: #dce9b9;
+}
+
+.regUitleg {
+  margin: 0;
+  font-size: 18px;
+  color: var(--kleur-tekst-zacht);
+}
+
+/* Kaarten */
+
+.regKaart {
+  padding: 24px;
+  border: 2px solid #a8bd85;
+  border-radius: 28px;
+  background-color: var(--kleur-kaart);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.06);
+}
+
+.regKaartTitel {
+  display: table;
+  margin: 0 auto 18px;
+  padding: 6px 18px;
+  border-radius: 12px;
+  background-color: var(--kleur-groen-licht);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+/* Teller */
+
+.regTeller {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+}
+
+.regTellerKnop {
+  width: 56px;
+  height: 56px;
+  border: 2px solid #94ad79;
+  border-radius: 50%;
+  background-color: var(--kleur-groen-licht);
+  color: var(--kleur-tekst);
+  font-size: 30px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.regTellerKnop:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.regTellerKnop:focus-visible {
+  outline: 3px solid var(--kleur-tekst);
+  outline-offset: 3px;
+}
+
+.regTellerGetal {
+  min-width: 40px;
+  font-size: 36px;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* Kaart per kind */
+
+.regKindKop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.regKindNaamplaat {
+  margin: 0;
+  padding: 10px 18px;
+  border: 3px solid #b77b36;
+  border-radius: 12px;
+  background-color: #f4d18b;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.regKindIcoon {
+  font-size: 32px;
+}
+
+.regLabel {
+  display: block;
+  margin-bottom: 8px;
+  padding: 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.regInvoer {
+  display: block;
+  width: 100%;
+  min-height: 56px;
+  padding: 12px 16px;
+  margin-bottom: 20px;
+  border: 2px solid #b8c99a;
+  border-radius: 14px;
+  background-color: white;
+  color: var(--kleur-tekst);
+  font-size: 18px;
+}
+
+.regInvoer:focus-visible {
+  outline: 3px solid var(--kleur-oranje);
+  outline-offset: 2px;
+}
+
+/* Leeftijd: vijf grote knoppen */
+
+.regLeeftijden {
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.regLeeftijdKnoppen {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+}
+
+.regLeeftijdKnop {
+  min-height: 56px;
+  border: 2px solid #b8c99a;
+  border-radius: 14px;
+  background-color: white;
+  color: var(--kleur-tekst);
+  font-size: 22px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.regLeeftijdKnop[aria-pressed="true"] {
+  border-color: var(--kleur-oranje-donker);
+  background-color: var(--kleur-oranje);
+}
+
+.regLeeftijdKnop:focus-visible {
+  outline: 3px solid var(--kleur-tekst);
+  outline-offset: 2px;
+}
+
+/* Foutmelding */
+
+.regFout {
+  margin: 0;
+  padding: 12px 16px;
+  border: 2px solid var(--kleur-fout);
+  border-radius: 14px;
+  background-color: #fde8d8;
+  font-weight: 600;
+  text-align: center;
+}
+
+@media (max-width: 360px) {
+  .reg {
+    padding: 24px 16px 170px;
+  }
+
+  .regTitel {
+    font-size: 28px;
+  }
+
+  .regKuiken {
+    width: 120px;
+  }
+
+  .regKaart {
+    padding: 18px;
+  }
+
+  .regLandschap {
+    height: 140px;
+  }
+}

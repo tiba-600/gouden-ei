@@ -1,0 +1,131 @@
+.routePage {
+  min-height: 100dvh;
+  width: 100%;
+  padding: 32px 20px 50px;
+  background-color: #f7f1e6;
+  color: #294b3b;
+}
+
+.routePage,
+.routePage * {
+  box-sizing: border-box;
+}
+
+.routeContainer {
+  width: 100%;
+  max-width: 430px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.routeStep {
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 25px;
+}
+
+.routeProgress {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+
+.routeProgressBar {
+  width: 100%;
+  height: 10px;
+  background-color: #e4edd4;
+  border-radius: 20px;
+  overflow: hidden;
+  margin-bottom: 35px;
+}
+
+.routeProgressFill {
+  width: 0%;
+  height: 100%;
+  background-color: #7a9b6e;
+}
+
+.routeTitle {
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.2;
+  margin-bottom: 15px;
+}
+
+.routeDescription {
+  font-size: 16px;
+  line-height: 1.6;
+  color: #5a6b58;
+  margin-bottom: 20px;
+}
+
+.routeImage {
+  display: block;
+  width: 150px;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto 25px;
+}
+
+.routeCard {
+  background-color: #fffdf8;
+  border: 2px solid #b8c99a;
+  border-radius: 24px;
+  padding: 25px 20px;
+  margin-bottom: 28px;
+  text-align: left;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.06);
+}
+
+.routeBadge {
+  display: inline-block;
+  background-color: #e4edd4;
+  padding: 8px 14px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 15px;
+}
+
+.routeCard h2 {
+  font-size: 23px;
+  font-weight: 800;
+  margin-bottom: 16px;
+}
+
+.routeLocation {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 18px;
+}
+
+.routeInstruction {
+  font-size: 16px;
+  line-height: 1.6;
+  margin-bottom: 12px;
+}
+
+.routeButton {
+  display: block;
+  width: 100%;
+  padding: 17px 20px;
+  background-color: #f7941d;
+  color: white;
+  border-radius: 50px;
+  font-size: 17px;
+  font-weight: 700;
+  text-decoration: none;
+  margin-bottom: 25px;
+}
+
+.routeButton:hover {
+  background-color: #e7820c;
+}
+
+.routeBack {
+  color: #294b3b;
+  font-size: 15px;
+  text-decoration: none;
+}

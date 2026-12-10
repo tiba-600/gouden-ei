@@ -1,0 +1,168 @@
+.cert {
+  min-height: 100dvh;
+  padding: 24px 20px 40px;
+  background: radial-gradient(circle at 50% 0%, #fff7dd 0%, var(--kleur-achtergrond) 70%);
+}
+
+.certInhoud {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+  max-width: 430px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.certLabel {
+  align-self: center;
+  margin: 0;
+  padding: 6px 18px;
+  border-radius: 999px;
+  background-color: var(--kleur-groen-licht);
+  font-size: 16px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.certTitel {
+  margin: 0;
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+/* Kiki met tekstballon */
+
+.certKiki {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+}
+
+.certKikiAfbeelding {
+  flex-shrink: 0;
+  width: 90px;
+  height: auto;
+}
+
+.certBel {
+  position: relative;
+  margin: 0;
+  padding: 12px 16px;
+  border: 3px solid var(--kleur-oranje);
+  border-radius: 20px;
+  background-color: white;
+  font-size: 20px;
+  line-height: 1.35;
+}
+
+.certBel::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: -11px;
+  width: 18px;
+  height: 18px;
+  border-bottom: 3px solid var(--kleur-oranje);
+  border-left: 3px solid var(--kleur-oranje);
+  background-color: white;
+  transform: translateY(-50%) rotate(45deg);
+}
+
+/* Het certificaat zelf */
+
+.certKaart {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 28px 20px 24px;
+  border: 4px double #a8bd85;
+  border-radius: 28px;
+  background-color: var(--kleur-kaart);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.certVersiering {
+  margin: 0;
+  font-size: 28px;
+}
+
+.certPlaats {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.certKaartTitel {
+  margin: 0;
+  font-size: 44px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.certOndertitel {
+  margin: 0 0 8px;
+  font-size: 18px;
+  color: var(--kleur-tekst-zacht);
+}
+
+.certPlaatjes {
+  margin: 4px 0;
+  font-size: 44px;
+}
+
+.certTekst {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.35;
+}
+
+.certNaam {
+  margin: 4px 0;
+  font-size: 44px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: #e08a10;
+  overflow-wrap: anywhere;
+}
+
+.certSymbolen {
+  margin: 8px 0 4px;
+  font-size: 30px;
+  letter-spacing: 4px;
+}
+
+.certDatum {
+  margin: 0 0 12px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.certFout {
+  margin: 0;
+  padding: 12px 16px;
+  border: 2px solid var(--kleur-fout);
+  border-radius: 14px;
+  background-color: #fde8d8;
+  font-weight: 600;
+}
+
+@media (max-width: 360px) {
+  .cert {
+    padding: 18px 14px 32px;
+  }
+
+  .certTitel {
+    font-size: 28px;
+  }
+
+  .certKaartTitel,
+  .certNaam {
+    font-size: 36px;
+  }
+}
