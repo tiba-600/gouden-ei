@@ -100,10 +100,10 @@ export default function Opdracht4Page() {
         <p className="opLabel">Opdracht {OPDRACHT_NUMMER} van 5</p>
 
         <h1 className="opTitel">Zoek de veer!</h1>
-        <p className="opPlaats">📍 Boomgaard</p>
+        <p className="opPlaats">Boomgaard</p>
 
         <p className="opUitleg">
-          <span aria-hidden="true">🪶</span> Zoek het bord met 3 veren. Kijk
+          <span aria-hidden="true"></span> Zoek het bord met 3 veren. Kijk
           goed naar de kleuren!
         </p>
 
@@ -116,7 +116,7 @@ export default function Opdracht4Page() {
             className="opKikiAfbeelding"
           />
           <p className="opBel">
-            Ik ben een witte kip 🐔 Welke veer is wit, net als ik?
+            Ik ben een witte kip Welke veer is wit, net als ik?
           </p>
         </div>
 
@@ -168,7 +168,7 @@ export default function Opdracht4Page() {
         {gecontroleerd && (
           <OpdrachtFeedback
             juist={juist}
-            symbool="🪶"
+            symbool=""
             symboolNaam="de veer"
             volgendeHref="/locatie/5"
             onOpnieuw={opnieuw}

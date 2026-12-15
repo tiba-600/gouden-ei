@@ -96,10 +96,10 @@ export default function Opdracht2Page() {
         <p className="opLabel">Opdracht {OPDRACHT_NUMMER} van 5</p>
 
         <h1 className="opTitel">Welke pootafdruk?</h1>
-        <p className="opPlaats">📍 Dreven</p>
+        <p className="opPlaats">Dreven</p>
 
         <p className="opUitleg">
-          <span aria-hidden="true">🐾</span> Zoek de 3 bordjes met
+          <span aria-hidden="true"></span> Zoek de 3 bordjes met
           pootafdrukken. Kijk goed naar de tenen!
         </p>
 
@@ -112,7 +112,7 @@ export default function Opdracht2Page() {
             className="opKikiAfbeelding"
           />
           <p className="opBel">
-            Ik ben een kip 🐔 Een kip heeft 3 tenen vooraan. Welk bordje is
+            Ik ben een kip Een kip heeft 3 tenen vooraan. Welk bordje is
             van mij?
           </p>
         </div>
@@ -162,7 +162,7 @@ export default function Opdracht2Page() {
         {gecontroleerd && (
           <OpdrachtFeedback
             juist={juist}
-            symbool="🐾"
+            symbool=""
             symboolNaam="de pootafdruk"
             volgendeHref="/locatie/3"
             onOpnieuw={opnieuw}

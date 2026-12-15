@@ -104,10 +104,10 @@ export default function Opdracht5Page() {
         <p className="opLabel">Opdracht {OPDRACHT_NUMMER} van 5</p>
 
         <h1 className="opTitel">Voel in de doos!</h1>
-        <p className="opPlaats">📍 Moestuin</p>
+        <p className="opPlaats">Moestuin</p>
 
         <p className="opUitleg">
-          <span aria-hidden="true">✋</span> Steek je hand in de voeldoos. Kijk
+          <span aria-hidden="true"></span> Steek je hand in de voeldoos. Kijk
           niet, maar voel!
         </p>
 
@@ -120,7 +120,7 @@ export default function Opdracht5Page() {
             className="opKikiAfbeelding"
           />
           <p className="opBel">
-            Mijn gouden ei is een ei! 🥚 Welk ding in de doos heeft de vorm van
+            Mijn gouden ei is een ei! Welk ding in de doos heeft de vorm van
             een ei?
           </p>
         </div>
@@ -170,7 +170,7 @@ export default function Opdracht5Page() {
         {gecontroleerd && (
           <OpdrachtFeedback
             juist={juist}
-            symbool="🥚"
+            symbool=""
             symboolNaam="het ei"
             volgendeHref="/finale"
             volgendeTekst="Zoek de schatkist"

@@ -105,10 +105,10 @@ export default function Opdracht1Page() {
         <p className="opLabel">Opdracht {OPDRACHT_NUMMER} van 5</p>
 
         <h1 className="opTitel">Luister goed!</h1>
-        <p className="opPlaats">📍 Varkensstal</p>
+        <p className="opPlaats">Varkensstal</p>
 
         <p className="opUitleg">
-          <span aria-hidden="true">🔊</span> Druk op de 4 knoppen op de houten
+          <span aria-hidden="true"></span> Druk op de 4 knoppen op de houten
           doos en luister.
         </p>
 
@@ -121,7 +121,7 @@ export default function Opdracht1Page() {
             className="opKikiAfbeelding"
           />
           <p className="opBel">
-            Ik ben een kip 🐔 Welke knop klinkt als een kip?
+            Ik ben een kip Welke knop klinkt als een kip?
           </p>
         </div>
 
@@ -168,7 +168,7 @@ export default function Opdracht1Page() {
         {gecontroleerd && (
           <OpdrachtFeedback
             juist={juist}
-            symbool="🐔"
+            symbool=""
             symboolNaam="de kip"
             volgendeHref="/locatie/2"
             onOpnieuw={opnieuw}

@@ -100,10 +100,10 @@ export default function Opdracht3Page() {
         <p className="opLabel">Opdracht {OPDRACHT_NUMMER} van 5</p>
 
         <h1 className="opTitel">Tel de eitjes!</h1>
-        <p className="opPlaats">📍 Kippenkar</p>
+        <p className="opPlaats">Kippenkar</p>
 
         <p className="opUitleg">
-          <span aria-hidden="true">🪺</span> Zoek het nest bij de kippenkar en
+          <span aria-hidden="true"></span> Zoek het nest bij de kippenkar en
           kijk goed.
         </p>
 
@@ -116,7 +116,7 @@ export default function Opdracht3Page() {
             className="opKikiAfbeelding"
           />
           <p className="opBel">
-            Dit is mijn nest! 🪺 Maar waar is mijn gouden ei? Hoeveel eitjes
+            Dit is mijn nest! Maar waar is mijn gouden ei? Hoeveel eitjes
             liggen er in het nest?
           </p>
         </div>
@@ -169,7 +169,7 @@ export default function Opdracht3Page() {
         {gecontroleerd && (
           <OpdrachtFeedback
             juist={juist}
-            symbool="🪺"
+            symbool=""
             symboolNaam="het nest"
             volgendeHref="/locatie/4"
             onOpnieuw={opnieuw}

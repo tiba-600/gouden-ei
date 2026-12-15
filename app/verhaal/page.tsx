@@ -43,7 +43,7 @@ export default function VerhaalPage() {
       label: "Wie?",
       tekst: (
         <>
-          <p>Hoi {namenTekst}! 👋</p>
+          <p>Hoi {namenTekst}!</p>
           <p>Ik ben Kiki de kip. Ik pas op een gouden ei.</p>
         </>
       ),
@@ -52,7 +52,7 @@ export default function VerhaalPage() {
       label: "Waarom?",
       tekst: (
         <>
-          <p>Maar er kwam een grote storm! ⛈️</p>
+          <p>Maar er kwam een grote storm!</p>
           <p>
             De boer heeft mijn ei veilig verstopt in een schatkist. Maar het
             briefje met de plek is kwijt!
@@ -64,7 +64,7 @@ export default function VerhaalPage() {
       label: "Hoe?",
       tekst: (
         <>
-          <p>Help je mij? 🔍</p>
+          <p>Help je mij?</p>
           <p>
             Los 5 opdrachten op. Na elke opdracht krijg je een symbool. Met alle
             5 symbolen open je de schatkist!
