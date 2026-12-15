@@ -162,7 +162,7 @@ export default function Opdracht2Page() {
         {gecontroleerd && (
           <OpdrachtFeedback
             juist={juist}
-            symbool=""
+            symbool="🐾"
             symboolNaam="de pootafdruk"
             volgendeHref="/locatie/3"
             onOpnieuw={opnieuw}

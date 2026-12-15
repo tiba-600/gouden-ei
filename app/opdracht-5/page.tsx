@@ -170,7 +170,7 @@ export default function Opdracht5Page() {
         {gecontroleerd && (
           <OpdrachtFeedback
             juist={juist}
-            symbool=""
+            symbool="🥚"
             symboolNaam="het ei"
             volgendeHref="/finale"
             volgendeTekst="Zoek de schatkist"

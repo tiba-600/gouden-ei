@@ -168,7 +168,7 @@ export default function Opdracht1Page() {
         {gecontroleerd && (
           <OpdrachtFeedback
             juist={juist}
-            symbool=""
+            symbool="🐔"
             symboolNaam="de kip"
             volgendeHref="/locatie/2"
             onOpnieuw={opnieuw}

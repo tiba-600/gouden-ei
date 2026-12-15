@@ -169,7 +169,7 @@ export default function Opdracht3Page() {
         {gecontroleerd && (
           <OpdrachtFeedback
             juist={juist}
-            symbool=""
+            symbool="🪺"
             symboolNaam="het nest"
             volgendeHref="/locatie/4"
             onOpnieuw={opnieuw}

@@ -89,7 +89,7 @@ const locaties: Locatie[] = [
     kaartnummer: 12,
     symbool: "🥚",
     plaatje: "🥕",
-    foto: "/plek-moestuin.jpg",
+    foto: "/plek-moestuin.webp",
     kiki: "Bijna klaar! In de moestuin is nog één geheim.",
     opdracht:
       "Zoek de voeldoos. Steek je hand erin zonder te kijken en voel wat erin zit.",
@@ -172,7 +172,7 @@ export default async function LocatiePage({
         {/* Waar moet ik heen? */}
         <section className="locKaart">
           <p className="locGaNaar">Ga naar</p>
-          <h2 className="locPlaats">📍 {locatie.plaats}</h2>
+          <h2 className="locPlaats">{locatie.plaats}</h2>
 
           <div className="locFoto">
             {locatie.foto ? (
