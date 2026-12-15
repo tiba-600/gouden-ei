@@ -30,7 +30,7 @@ const locaties: Locatie[] = [
     kaartnummer: 6,
     symbool: "🐔",
     plaatje: "🐷",
-    foto: null,
+    foto: "/plek-varkensstal.jpg",
     kiki: "Kom, we gaan naar de varkensstal. Daar hoor ik iets!",
     opdracht:
       "Zoek de houten doos met 4 gekleurde knoppen. Druk op de knoppen en luister goed!",
@@ -60,7 +60,7 @@ const locaties: Locatie[] = [
     kaartnummer: null,
     symbool: "🪺",
     plaatje: "🐔",
-    foto: null,
+    foto: "/plek-kippenkar.jpg",
     kiki: "Mijn nest is leeg! Kunnen jullie een nieuw nest bouwen?",
     opdracht:
       "Bouw een nest met het stro en de takjes. Tel daarna de eitjes in het andere nest.",
@@ -75,7 +75,7 @@ const locaties: Locatie[] = [
     kaartnummer: 2,
     symbool: "🪶",
     plaatje: "🌳",
-    foto: null,
+    foto: "/plek-boomgaard.jpg",
     kiki: "Wat een mooi nest! Nu naar de boomgaard. Daar ligt een veer.",
     opdracht: "Zoek het bord met 3 veren. Welke veer is wit, zoals Kiki?",
     knop: "Ik ben bij de bomen!",
@@ -89,7 +89,7 @@ const locaties: Locatie[] = [
     kaartnummer: 12,
     symbool: "🥚",
     plaatje: "🥕",
-    foto: null,
+    foto: "/plek-moestuin.jpg",
     kiki: "Bijna klaar! In de moestuin is nog één geheim.",
     opdracht:
       "Zoek de voeldoos. Steek je hand erin zonder te kijken en voel wat erin zit.",
