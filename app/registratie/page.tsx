@@ -86,7 +86,7 @@ export default function RegistratiePage() {
           <p className="regStap">Stap 1 van 2</p>
 
           <Image
-            src="/kuikentje.png"
+            src="/Kuikentje.png"
             alt="Een vrolijk kuikentje in een ei"
             width={170}
             height={170}
