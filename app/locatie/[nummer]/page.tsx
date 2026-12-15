@@ -45,7 +45,7 @@ const locaties: Locatie[] = [
     kaartnummer: 1,
     symbool: "🐾",
     plaatje: "🐾",
-    foto: null,
+    foto: "/plek-koestal.jpg",
     kiki: "Goed gedaan! Nu naar de dreven. Daar liep iemand over het pad!",
     opdracht:
       "Zoek de 3 bordjes met pootafdrukken. Kijk goed naar de afdrukken!",
