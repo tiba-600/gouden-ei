@@ -96,7 +96,7 @@ export default function Opdracht2Page() {
         <p className="opLabel">Opdracht {OPDRACHT_NUMMER} van 5</p>
 
         <h1 className="opTitel">Welke pootafdruk?</h1>
-        <p className="opPlaats">Dreven</p>
+        <p className="opPlaats">Koestal</p>
 
         <p className="opUitleg">
           <span aria-hidden="true"></span> Zoek de 3 bordjes met
