@@ -141,7 +141,7 @@ export default function FinalePage() {
             <li>Ga naar het Poortgebouw en zoek de schatkist.</li>
             <li>
               Druk op de toetsen met de plaatjes, in de volgorde van de
-              symbolen: 1, 2, 3, 4, 5.
+              symbolen: 1, 2, 3, 4, 5, #.
             </li>
             <li>
               <span className="finLamp finLampGroen" aria-hidden="true" /> Gaat
