@@ -46,7 +46,7 @@ const locaties: Locatie[] = [
     symbool: "🐾",
     plaatje: "🐾",
     foto: "/plek-koestal.jpg",
-    kiki: "Goed gedaan! Nu naar de dreven. Daar liep iemand over het pad!",
+    kiki: "Goed gedaan! Nu naar de koestal. Daar liep iemand over het pad!",
     opdracht:
       "Zoek de 3 bordjes met pootafdrukken. Kijk goed naar de afdrukken!",
     knop: "Ik ben bij de bordjes!",
@@ -55,15 +55,15 @@ const locaties: Locatie[] = [
   },
   {
     nummer: 3,
-    titel: "Bouw een nest",
+    titel: "Zoek het nest!",
     plaats: "Kippenkar",
     kaartnummer: null,
     symbool: "🪺",
     plaatje: "🐔",
     foto: "/plek-kippenkar.jpg",
-    kiki: "Mijn nest is leeg! Kunnen jullie een nieuw nest bouwen?",
+    kiki: "Kunnen jullie mijn nest vinden en de eitjes tellen?",
     opdracht:
-      "Bouw een nest met het stro en de takjes. Tel daarna de eitjes in het andere nest.",
+      "Zoek het nest bij de kippenkar. Tel de eitjes in het nest en duid het juiste antwoord aan.",
     knop: "Ik ben bij de kippenkar!",
     kleur: "#e86f6f",
     kleurLicht: "#fbe0e0",
