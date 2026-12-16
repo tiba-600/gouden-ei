@@ -41,7 +41,7 @@ const locaties: Locatie[] = [
   {
     nummer: 2,
     titel: "Volg de pootafdrukken",
-    plaats: "Dreven",
+    plaats: "Koestal",
     kaartnummer: null,
     symbool: "🐾",
     plaatje: "🐾",
