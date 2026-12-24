@@ -12,7 +12,7 @@ export async function POST(request: Request) {
       leeftijden.length > 10 ||
       !leeftijden.every(
         (leeftijd) =>
-          Number.isInteger(leeftijd) && leeftijd >= 6 && leeftijd <= 10,
+          Number.isSafeInteger(leeftijd) && leeftijd >= 0
       )
     ) {
       return NextResponse.json(
