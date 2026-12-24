@@ -163,7 +163,7 @@ export default function Opdracht5Page() {
             onClick={controleerAntwoord}
             disabled={!antwoord || bezig}
           >
-            {bezig ? "Even kijken…" : "Controleer mijn antwoord →"}
+            {bezig ? "Even kijken…" : "Controleer mijn antwoord"}
           </button>
         )}
 
@@ -178,8 +178,8 @@ export default function Opdracht5Page() {
           />
         )}
 
-        <Link href="/locatie/5" className="terugLink">
-          ← Terug naar de route
+        <Link href="/locatie/5" className="knopSecundair">
+          Terug naar de route
         </Link>
       </div>
     </main>

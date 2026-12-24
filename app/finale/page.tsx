@@ -22,6 +22,7 @@ const kleuren = {
 
 export default function FinalePage() {
   const router = useRouter();
+
   const [klaar, setKlaar] = useState(false);
   const [bezig, setBezig] = useState(false);
   const [fout, setFout] = useState("");
@@ -29,10 +30,15 @@ export default function FinalePage() {
   async function afronden() {
     if (bezig) return;
 
-    const sessionId = Number(sessionStorage.getItem("gouden-ei-session-id"));
+    const sessionId = Number(
+      sessionStorage.getItem("gouden-ei-session-id"),
+    );
 
-    // Geen registratie gevonden: terug naar het begin
-    if (!Number.isSafeInteger(sessionId) || sessionId <= 0) {
+    // Geen registratie gevonden
+    if (
+      !Number.isSafeInteger(sessionId) ||
+      sessionId <= 0
+    ) {
       router.push("/registratie");
       return;
     }
@@ -43,8 +49,12 @@ export default function FinalePage() {
     try {
       const response = await fetch("/api/finale", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ session_id: sessionId }),
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          session_id: sessionId,
+        }),
       });
 
       if (!response.ok) {
@@ -52,28 +62,53 @@ export default function FinalePage() {
       }
 
       setKlaar(true);
+
     } catch (error) {
       console.error("Finalefout:", error);
       setFout(FEEDBACK.serverFout);
+
     } finally {
       setBezig(false);
     }
   }
 
-  // Scherm 2: de kinderen hebben het gouden ei gevonden
+  /* =================================
+     SCHERM 2: HOERA
+  ================================= */
+
   if (klaar) {
     return (
-      <main className="fin" style={kleuren}>
+      <main
+        className="fin finKlaar"
+        style={kleuren}
+      >
         <div className="finInhoud">
-          <p className="finLabel">De grote finale</p>
 
-          <h1 className="finTitel">Hoera! 🎉</h1>
+          <p className="finLabel">
+            De grote finale
+          </p>
 
-          <div className="finEi" aria-hidden="true">
-            🥚✨
+          <h1 className="finTitel">
+            Hoera! 🎉
+          </h1>
+
+          {/* Wit ei met gouden sterretjes */}
+
+          <div
+            className="finEi"
+            aria-hidden="true"
+          >
+            <span className="finEiWit" />
+
+            <span className="finEiSterren">
+              ✨
+            </span>
           </div>
 
+          {/* Kiki met tekstballon */}
+
           <div className="finKiki">
+
             <Image
               src="/kiki.png"
               alt="Kiki de kip met haar gouden ei"
@@ -81,28 +116,49 @@ export default function FinalePage() {
               height={90}
               className="finKikiAfbeelding"
             />
+
             <p className="finBel">
-              Mijn gouden ei! Jullie hebben het gevonden. Dankjewel! 💛
+              Mijn gouden ei! Jullie hebben het
+              gevonden. Dankjewel! 💛
             </p>
+
           </div>
 
-          <Link href="/certificaat" className="knop">
-            Bekijk jullie certificaat →
+          {/* Certificaat bekijken */}
+
+          <Link
+            href="/certificaat"
+            className="knop"
+          >
+            Bekijk jullie certificaat
           </Link>
+
         </div>
       </main>
     );
   }
 
-  // Scherm 1: open de schatkist
+  /* =================================
+     SCHERM 1: OPEN DE SCHATKIST
+  ================================= */
+
   return (
     <main className="fin" style={kleuren}>
-      <div className="finInhoud">
-        <p className="finLabel">De grote finale</p>
 
-        <h1 className="finTitel">Jullie hebben het gehaald!</h1>
+      <div className="finInhoud">
+
+        <p className="finLabel">
+          De grote finale
+        </p>
+
+        <h1 className="finTitel">
+          Jullie hebben het gehaald!
+        </h1>
+
+        {/* Kiki met tekstballon */}
 
         <div className="finKiki">
+
           <Image
             src="/kiki.png"
             alt="Kiki de kip"
@@ -111,54 +167,105 @@ export default function FinalePage() {
             className="finKikiAfbeelding"
             priority
           />
+
           <p className="finBel">
-            Alle 5 symbolen! Nu kunnen we de schatkist openen. 🗝️
+            Alle 5 symbolen! Nu kunnen we
+            de schatkist openen. 🗝️
           </p>
+
         </div>
 
-        {/* De vijf symbolen, in de juiste volgorde */}
+        {/* De vijf verzamelde symbolen */}
+
         <section className="finKaart">
-          <h2 className="finKaartTitel">Jullie 5 symbolen</h2>
+
+          <h2 className="finKaartTitel">
+            Jullie 5 symbolen
+          </h2>
 
           <ol className="finSymbolen">
+
             {symbolen.map((symbool) => (
-              <li key={symbool.nummer} className="finSymbool">
-                <span className="finSymboolNummer">{symbool.nummer}</span>
-                <span className="finSymboolPlaatje" aria-hidden="true">
+              <li
+                key={symbool.nummer}
+                className="finSymbool"
+              >
+
+                <span className="finSymboolNummer">
+                  {symbool.nummer}
+                </span>
+
+                <span
+                  className="finSymboolPlaatje"
+                  aria-hidden="true"
+                >
                   {symbool.emoji}
                 </span>
-                <span className="finSymboolNaam">{symbool.naam}</span>
+
+                <span className="finSymboolNaam">
+                  {symbool.naam}
+                </span>
+
               </li>
             ))}
+
           </ol>
         </section>
 
-        {/* Wat moet ik bij de schatkist doen? */}
+        {/* Instructies voor de schatkist */}
+
         <section className="finKaart">
-          <h2 className="finKaartTitel">🔐 Open de schatkist!</h2>
+
+          <h2 className="finKaartTitel">
+            🔐 Open de schatkist!
+          </h2>
 
           <ol className="finStappen">
-            <li>Ga naar het Poortgebouw en zoek de schatkist.</li>
+
             <li>
-              Druk op de toetsen met de plaatjes, in de volgorde van de
-              symbolen: 1, 2, 3, 4, 5, #.
+              Ga naar het Poortgebouw en zoek
+              de schatkist.
             </li>
+
             <li>
-              <span className="finLamp finLampGroen" aria-hidden="true" /> Gaat
-              het groene lampje aan? De kist gaat open!
+              Druk op de toetsen met de plaatjes,
+              in de volgorde van de symbolen.
+              Druk daarna op #.
             </li>
+
             <li>
-              <span className="finLamp finLampRood" aria-hidden="true" /> Gaat
-              het rode lampje aan? Probeer het nog eens.
+              <span
+                className="finLamp finLampGroen"
+                aria-hidden="true"
+              />{" "}
+              Gaat het groene lampje aan?
+              De code is juist! Open de schatkist.
             </li>
+
+            <li>
+              <span
+                className="finLamp finLampRood"
+                aria-hidden="true"
+              />{" "}
+              Gaat het rode lampje aan?
+              Probeer het nog eens.
+            </li>
+
           </ol>
         </section>
 
+        {/* Foutmelding */}
+
         {fout && (
-          <p className="finFout" role="alert">
+          <p
+            className="finFout"
+            role="alert"
+          >
             {fout}
           </p>
         )}
+
+        {/* Afronden */}
 
         <button
           type="button"
@@ -166,12 +273,11 @@ export default function FinalePage() {
           onClick={afronden}
           disabled={bezig}
         >
-          {bezig ? "Even wachten…" : "We hebben het gouden ei gevonden! →"}
+          {bezig
+            ? "Even wachten…"
+            : "We hebben het gouden ei gevonden!"}
         </button>
 
-        <Link href="/locatie/5" className="terugLink">
-          ← Terug naar opdracht 5
-        </Link>
       </div>
     </main>
   );

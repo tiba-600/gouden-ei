@@ -241,7 +241,7 @@ export default function CertificaatPage() {
         )}
 
         <Link href="/" className="terugLink" onClick={nieuwSpel}>
-          ← Opnieuw beginnen
+          Opnieuw beginnen
         </Link>
       </div>
     </main>

@@ -25,12 +25,8 @@ export default function Home() {
         </p>
 
         <Link href="/registratie" className="knop">
-          Start het avontuur →
+          Start het avontuur
         </Link>
-
-        <p className="homeOuders">
-          Voor kinderen van 6 tot 10 jaar, samen met een volwassene.
-        </p>
       </div>
     </main>
   );

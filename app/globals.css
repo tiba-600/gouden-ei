@@ -116,3 +116,70 @@ textarea {
   outline: 3px solid var(--kleur-oranje);
   outline-offset: 3px;
 }
+
+
+.knopSecundair {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  min-height: 52px;
+  padding: 12px 20px;
+  box-sizing: border-box;
+
+  border: 2px solid var(--kleur-tekst);
+  border-radius: 999px;
+
+  background-color: transparent;
+  color: var(--kleur-tekst);
+
+  font-family: inherit;
+  font-size: 18px;
+  font-weight: 600;
+  text-decoration: none;
+
+  cursor: pointer;
+}
+
+.knopSecundair:hover {
+  background-color: var(--kleur-groen-licht);
+}
+
+.knopSecundair:focus-visible {
+  outline: 3px solid var(--kleur-tekst);
+  outline-offset: 3px;
+}
+
+.knopSecundair {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  min-height: 52px;
+  padding: 12px 20px;
+  box-sizing: border-box;
+
+  border: 2px solid var(--kleur-tekst);
+  border-radius: 999px;
+
+  background-color: transparent;
+  color: var(--kleur-tekst);
+
+  font-family: inherit;
+  font-size: 18px;
+  font-weight: 600;
+  text-decoration: none;
+
+  cursor: pointer;
+}
+
+.knopSecundair:hover {
+  background-color: var(--kleur-groen-licht);
+}
+
+.knopSecundair:focus-visible {
+  outline: 3px solid var(--kleur-tekst);
+  outline-offset: 3px;
+}

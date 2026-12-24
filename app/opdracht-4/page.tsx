@@ -161,7 +161,7 @@ export default function Opdracht4Page() {
             onClick={controleerAntwoord}
             disabled={!antwoord || bezig}
           >
-            {bezig ? "Even kijken…" : "Controleer mijn antwoord →"}
+            {bezig ? "Even kijken…" : "Controleer mijn antwoord"}
           </button>
         )}
 
@@ -175,8 +175,8 @@ export default function Opdracht4Page() {
           />
         )}
 
-        <Link href="/locatie/4" className="terugLink">
-          ← Terug naar de route
+        <Link href="/locatie/4" className="knopSecundair">
+          Terug naar de route
         </Link>
       </div>
     </main>

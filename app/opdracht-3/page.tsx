@@ -162,7 +162,7 @@ export default function Opdracht3Page() {
             onClick={controleerAntwoord}
             disabled={!antwoord || bezig}
           >
-            {bezig ? "Even kijken…" : "Controleer mijn antwoord →"}
+            {bezig ? "Even kijken…" : "Controleer mijn antwoord"}
           </button>
         )}
 
@@ -176,8 +176,8 @@ export default function Opdracht3Page() {
           />
         )}
 
-        <Link href="/locatie/3" className="terugLink">
-          ← Terug naar de route
+        <Link href="/locatie/3" className="knopSecundair">
+          Terug naar de route
         </Link>
       </div>
     </main>

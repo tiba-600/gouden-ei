@@ -64,7 +64,7 @@ export default function StartOpdrachtKnop({ nummer, tekst }: Props) {
         onClick={startOpdracht}
         disabled={bezig}
       >
-        {bezig ? "Even wachten…" : `${tekst} →`}
+        {bezig ? "Even wachten…" : `${tekst}`}
       </button>
     </div>
   );

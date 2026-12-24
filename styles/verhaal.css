@@ -1,7 +1,11 @@
 .vh {
   min-height: 100dvh;
   padding: 28px 20px 40px;
-  background: radial-gradient(circle at 50% 0%, #fff7dd 0%, var(--kleur-achtergrond) 65%);
+  background: radial-gradient(
+    circle at 50% 0%,
+    #fff7dd 0%,
+    var(--kleur-achtergrond) 65%
+  );
 }
 
 .vhInhoud {
@@ -151,4 +155,34 @@
   .vhBel p {
     font-size: 20px;
   }
+}
+
+.knopSecundair {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 16px;
+  width: 100%;
+  min-height: 52px;
+  padding: 12px 20px;
+  box-sizing: border-box;
+  border: 2px solid var(--kleur-tekst);
+  border-radius: 999px;
+  background-color: transparent;
+  color: var(--kleur-tekst);
+  font-family: inherit;
+  font-size: 18px;
+  font-weight: 600;
+  text-decoration: none;
+
+  cursor: pointer;
+}
+
+.knopSecundair:hover {
+  background-color: var(--kleur-groen-licht);
+}
+
+.knopSecundair:focus-visible {
+  outline: 3px solid var(--kleur-tekst);
+  outline-offset: 3px;
 }

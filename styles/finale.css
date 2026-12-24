@@ -1,16 +1,23 @@
+/* =================================
+   FINALE
+================================= */
+
 .fin {
   min-height: 100dvh;
   padding: 24px 20px 40px;
   background-color: var(--accent-licht);
+  box-sizing: border-box;
 }
 
 .finInhoud {
   display: flex;
   flex-direction: column;
   gap: 18px;
+
   width: 100%;
   max-width: 430px;
   margin: 0 auto;
+
   text-align: center;
 }
 
@@ -18,8 +25,10 @@
   align-self: center;
   margin: 0;
   padding: 6px 18px;
+
   border-radius: 999px;
   background-color: white;
+
   font-size: 16px;
   font-weight: 700;
   text-transform: uppercase;
@@ -33,7 +42,9 @@
   line-height: 1.15;
 }
 
-/* Kiki met tekstballon */
+/* =================================
+   KIKI MET TEKSTBALLON
+================================= */
 
 .finKiki {
   display: flex;
@@ -50,11 +61,14 @@
 
 .finBel {
   position: relative;
+
   margin: 0;
   padding: 12px 16px;
+
   border: 3px solid var(--accent);
   border-radius: 20px;
   background-color: white;
+
   font-size: 20px;
   line-height: 1.35;
 }
@@ -62,23 +76,31 @@
 .finBel::before {
   content: "";
   position: absolute;
+
   top: 50%;
   left: -11px;
+
   width: 18px;
   height: 18px;
+
   border-bottom: 3px solid var(--accent);
   border-left: 3px solid var(--accent);
   background-color: white;
+
   transform: translateY(-50%) rotate(45deg);
 }
 
-/* Kaarten */
+/* =================================
+   KAARTEN
+================================= */
 
 .finKaart {
   padding: 20px;
+
   border: 3px solid var(--accent);
   border-radius: 28px;
   background-color: var(--kleur-kaart);
+
   box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
 }
 
@@ -88,14 +110,18 @@
   font-weight: 700;
 }
 
-/* De vijf symbolen */
+/* =================================
+   DE VIJF SYMBOLEN
+================================= */
 
 .finSymbolen {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
+
   gap: 6px;
   margin: 0;
   padding: 0;
+
   list-style: none;
 }
 
@@ -103,8 +129,10 @@
   display: flex;
   flex-direction: column;
   align-items: center;
+
   gap: 4px;
   padding: 8px 2px;
+
   border-radius: 16px;
   background-color: var(--accent-licht);
 }
@@ -113,10 +141,13 @@
   display: flex;
   align-items: center;
   justify-content: center;
+
   width: 28px;
   height: 28px;
+
   border-radius: 50%;
   background-color: var(--accent);
+
   font-size: 16px;
   font-weight: 700;
 }
@@ -131,26 +162,37 @@
   font-weight: 600;
 }
 
-/* Stappen bij de schatkist */
+/* =================================
+   STAPPEN BIJ DE SCHATKIST
+================================= */
 
 .finStappen {
   display: flex;
   flex-direction: column;
   gap: 12px;
+
   margin: 0;
   padding-left: 24px;
+
   font-size: 20px;
   line-height: 1.35;
   text-align: left;
 }
 
+/* =================================
+   LAMPJES
+================================= */
+
 .finLamp {
   display: inline-block;
+
   width: 18px;
   height: 18px;
   margin-right: 4px;
+
   border-radius: 50%;
   vertical-align: middle;
+
   box-shadow: 0 0 6px rgba(0, 0, 0, 0.3);
 }
 
@@ -162,31 +204,118 @@
   background-color: #e0414f;
 }
 
+/* =================================
+   FOUTMELDING
+================================= */
+
 .finFout {
   margin: 0;
   padding: 12px 16px;
+
   border: 2px solid var(--kleur-fout);
   border-radius: 14px;
   background-color: #fde8d8;
+
   font-weight: 600;
 }
 
-/* Hoera-scherm */
+/* =================================
+   HOERA-SCHERM
+================================= */
+
+.finKlaar {
+  min-height: 100dvh;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 24px 20px;
+  box-sizing: border-box;
+}
+
+.finKlaar .finInhoud {
+  align-items: center;
+  justify-content: center;
+
+  gap: 24px;
+  margin: 0 auto;
+}
+
+.finKlaar .finTitel {
+  font-size: 40px;
+  text-align: center;
+}
+
+.finKlaar .finKiki {
+  width: 100%;
+}
+
+.finKlaar .finBel {
+  font-size: 20px;
+}
+
+.finKlaar .knop {
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 8px;
+  font-size: 18px;
+}
+
+/* =================================
+   WIT EI MET GOUDEN RAND
+================================= */
 
 .finEi {
-  font-size: 96px;
-  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 12px;
+  margin: 10px 0;
+
   animation: finDans 1.6s ease-in-out infinite;
 }
 
+.finEiWit {
+  display: block;
+
+  width: 125px;
+  height: 160px;
+
+  background-color: white;
+  border: 2px solid var(--accent);
+
+  border-radius: 50% 50% 45% 45% / 65% 65% 35% 35%;
+
+  box-shadow: inset -8px -8px 18px rgba(0, 0, 0, 0.06);
+
+  box-sizing: border-box;
+}
+
+.finEiSterren {
+  font-size: 60px;
+  line-height: 1;
+}
+
+/* =================================
+   ANIMATIE
+================================= */
+
 @keyframes finDans {
-  0%, 100% {
+  0%,
+  100% {
     transform: translateY(0) rotate(-4deg);
   }
+
   50% {
     transform: translateY(-12px) rotate(4deg);
   }
 }
+
+/* =================================
+   KLEINE SMARTPHONES
+================================= */
 
 @media (max-width: 360px) {
   .fin {
@@ -203,5 +332,40 @@
 
   .finSymboolNaam {
     font-size: 11px;
+  }
+
+  .finKlaar {
+    padding: 20px 16px;
+  }
+
+  .finKlaar .finTitel {
+    font-size: 34px;
+  }
+
+  .finKlaar .finInhoud {
+    gap: 18px;
+  }
+
+  .finEiWit {
+    width: 100px;
+    height: 130px;
+  }
+
+  .finEiSterren {
+    font-size: 48px;
+  }
+
+  .finKlaar .finBel {
+    font-size: 18px;
+  }
+}
+
+/* =================================
+   TOEGANKELIJKHEID
+================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .finEi {
+    animation: none;
   }
 }

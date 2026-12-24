@@ -133,21 +133,21 @@ export default function VerhaalPage() {
               className="knop"
               onClick={() => setStap(stap + 1)}
             >
-              Verder →
+              Verder
             </button>
           )}
 
           {stap === 0 ? (
-            <Link href="/registratie" className="terugLink">
+            <Link href="/registratie" className="knopSecundair">
               ← Terug
             </Link>
           ) : (
             <button
               type="button"
-              className="terugLink vhVorige"
+              className="knopSecundair vhVorige"
               onClick={() => setStap(stap - 1)}
             >
-              ← Vorige
+              Vorige
             </button>
           )}
         </div>

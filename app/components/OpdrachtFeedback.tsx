@@ -32,7 +32,7 @@ export default function OpdrachtFeedback({
         </div>
 
         <Link href={volgendeHref} className="knop">
-          {volgendeTekst ?? FEEDBACK.juist.knop} →
+          {volgendeTekst ?? FEEDBACK.juist.knop} 
         </Link>
       </section>
     );
