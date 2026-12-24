@@ -124,8 +124,8 @@ export default function VerhaalPage() {
         <div className="vhKnoppen">
           {isLaatste ? (
             // <Link href="/route" className="knop">
-            <Link href="/locatie/1" className="knop">
-              Ja, wij helpen Kiki! →
+            <Link href="/vertrekpunt" className="knop">
+              Bekijk jullie route
             </Link>
           ) : (
             <button
@@ -139,7 +139,7 @@ export default function VerhaalPage() {
 
           {stap === 0 ? (
             <Link href="/registratie" className="knopSecundair">
-              ← Terug
+              Terug
             </Link>
           ) : (
             <button

@@ -1,0 +1,395 @@
+/* =========================================
+   VERTREKPUNT EN ROUTE
+========================================= */
+
+.vertrek {
+  min-height: 100dvh;
+
+  padding: 24px 18px 36px;
+
+  background: #f7f3e7;
+  color: #254b37;
+}
+
+.vertrekInhoud {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+
+  width: 100%;
+  max-width: 430px;
+
+  margin: 0 auto;
+}
+
+
+/* =========================================
+   TITEL
+========================================= */
+
+.vertrekTitel {
+  margin: 0;
+
+  color: #254b37;
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1.2;
+
+  text-align: center;
+}
+
+
+/* =========================================
+   VERTREKPUNT KAART
+========================================= */
+
+.vertrekKaart {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+
+  background: #ffffff;
+
+  border: 2px solid #4fa05f;
+  border-radius: 24px;
+
+  padding: 20px 16px;
+}
+
+.vertrekLabel {
+  margin: 0;
+
+  color: #4b6352;
+  font-size: 14px;
+  font-weight: 700;
+
+  text-align: center;
+}
+
+.vertrekPlaats {
+  margin: 0;
+
+  color: #254b37;
+  font-size: 27px;
+  font-weight: 800;
+
+  text-align: center;
+}
+
+
+/* Nummer van de locatie */
+
+.vertrekNummer {
+  display: inline-block;
+
+  padding: 8px 14px;
+
+  background: #dcf0e0;
+  border-radius: 20px;
+
+  color: #254b37;
+  font-size: 14px;
+  font-weight: 700;
+
+  text-align: center;
+}
+
+
+/* Foto van het poortgebouw */
+
+.vertrekFoto {
+  display: block;
+
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+
+  object-fit: cover;
+
+  border-radius: 16px;
+}
+
+
+/* Uitleg */
+
+.vertrekUitleg {
+  margin: 0;
+
+  color: #254b37;
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.5;
+
+  text-align: center;
+}
+
+
+/* =========================================
+   KIKI EN TEKSTBALLON
+========================================= */
+
+.vertrekKiki {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.vertrekKikiAfbeelding {
+  flex-shrink: 0;
+
+  width: 85px;
+  height: auto;
+
+  object-fit: contain;
+}
+
+.vertrekBel {
+  position: relative;
+
+  flex: 1;
+
+  margin: 0;
+  padding: 15px;
+
+  background: #ffffff;
+
+  border: 2px solid #4fa05f;
+  border-radius: 18px;
+
+  color: #254b37;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+
+/* Pijltje van de tekstballon */
+
+.vertrekBel::before {
+  content: "";
+
+  position: absolute;
+  top: 50%;
+  left: -9px;
+
+  width: 14px;
+  height: 14px;
+
+  background: #ffffff;
+
+  border-left: 2px solid #4fa05f;
+  border-bottom: 2px solid #4fa05f;
+
+  transform: translateY(-50%) rotate(45deg);
+}
+
+
+/* =========================================
+   ROUTEOVERZICHT
+========================================= */
+
+.vertrekRoute {
+  padding: 22px 18px;
+
+  background: #ffffff;
+
+  border: 2px solid #d5e4d1;
+  border-radius: 24px;
+}
+
+.vertrekRouteTitel {
+  margin: 0 0 8px;
+
+  color: #254b37;
+  font-size: 25px;
+  font-weight: 800;
+
+  text-align: center;
+}
+
+.vertrekRouteUitleg {
+  margin: 0 0 24px;
+
+  color: #4b6352;
+  font-size: 16px;
+  line-height: 1.5;
+
+  text-align: center;
+}
+
+
+/* =========================================
+   HALTES
+========================================= */
+
+.vertrekHaltes {
+  display: flex;
+  flex-direction: column;
+
+  margin: 0;
+  padding: 0;
+
+  list-style: none;
+}
+
+.vertrekHalte {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  gap: 16px;
+
+  min-height: 48px;
+  padding-bottom: 24px;
+}
+
+.vertrekHalte:last-child {
+  padding-bottom: 0;
+}
+
+
+/* Verbindingslijn tussen de haltes */
+
+.vertrekHalte:not(:last-child)::after {
+  content: "";
+
+  position: absolute;
+  top: 48px;
+  bottom: 0;
+  left: 23px;
+
+  width: 2px;
+
+  background: #b7d5bb;
+}
+
+
+/* Nummer van de opdracht */
+
+.vertrekHalteIcoon {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  width: 48px;
+  height: 48px;
+
+  background: #dcf0e0;
+
+  border: 2px solid #4fa05f;
+  border-radius: 50%;
+
+  color: #254b37;
+  font-size: 21px;
+  font-weight: 800;
+}
+
+
+/* Startpunt */
+
+.vertrekStart {
+  background: #254b37;
+  border-color: #254b37;
+
+  color: #ffffff;
+}
+
+
+/* Finale */
+
+.vertrekFinale {
+  background: #f8d77f;
+  border-color: #d6a53c;
+
+  color: #254b37;
+}
+
+
+/* Teksten van de haltes */
+
+.vertrekHalteInhoud {
+  flex: 1;
+  min-width: 0;
+}
+
+.vertrekHalteInhoud h3 {
+  margin: 0 0 4px;
+
+  color: #254b37;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.vertrekHalteInhoud p {
+  margin: 0;
+
+  color: #4b6352;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+
+/* =========================================
+   KNOPPEN
+========================================= */
+
+.vertrekInhoud .knop {
+  width: 100%;
+  margin: 4px 0 0;
+}
+
+.vertrekInhoud .knopSecundair {
+  width: 100%;
+  margin: 0;
+}
+
+
+/* =========================================
+   KLEINE MOBIELE SCHERMEN
+========================================= */
+
+@media (max-width: 380px) {
+
+  .vertrek {
+    padding: 20px 14px 32px;
+  }
+
+  .vertrekInhoud {
+    gap: 16px;
+  }
+
+  .vertrekTitel {
+    font-size: 28px;
+  }
+
+  .vertrekPlaats {
+    font-size: 24px;
+  }
+
+  .vertrekKikiAfbeelding {
+    width: 70px;
+  }
+
+  .vertrekBel {
+    padding: 12px;
+    font-size: 15px;
+  }
+
+  .vertrekRoute {
+    padding: 18px 14px;
+  }
+
+  .vertrekHalte {
+    gap: 12px;
+  }
+
+  .vertrekHalteInhoud h3 {
+    font-size: 17px;
+  }
+
+}
