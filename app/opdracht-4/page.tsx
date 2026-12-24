@@ -9,9 +9,10 @@ import OpdrachtFeedback from "../components/OpdrachtFeedback";
 import { FEEDBACK } from "../../lib/feedback";
 
 const OPDRACHT_NUMMER = 4;
-const JUISTE_ANTWOORD = "2"; // de witte veer (moet gelijk zijn aan de route)
 
-const keuzes = [1, 2, 3];
+// Bestaande antwoordwaarde voor de API.
+// Behouden zodat de huidige registratie blijft werken.
+const JUISTE_ANTWOORD = "2";
 
 const kleuren = {
   "--accent": "#8f6fc4",
@@ -20,20 +21,23 @@ const kleuren = {
 
 export default function Opdracht4Page() {
   const router = useRouter();
-  const [antwoord, setAntwoord] = useState("");
+
   const [gecontroleerd, setGecontroleerd] = useState(false);
   const [bezig, setBezig] = useState(false);
   const [fout, setFout] = useState("");
 
-  const juist = antwoord === JUISTE_ANTWOORD;
+  async function puzzelKlaar() {
+    if (bezig || gecontroleerd) return;
 
-  async function controleerAntwoord() {
-    if (!antwoord || bezig) return;
+    const sessionId = Number(
+      sessionStorage.getItem("gouden-ei-session-id"),
+    );
 
-    const sessionId = Number(sessionStorage.getItem("gouden-ei-session-id"));
-
-    // Geen registratie gevonden: terug naar het begin
-    if (!Number.isSafeInteger(sessionId) || sessionId <= 0) {
+    // Geen registratie gevonden
+    if (
+      !Number.isSafeInteger(sessionId) ||
+      sessionId <= 0
+    ) {
       router.push("/registratie");
       return;
     }
@@ -42,72 +46,110 @@ export default function Opdracht4Page() {
     setFout("");
 
     try {
-      // Stap 1: antwoord opslaan in Supabase
+      // Stap 1: voltooide opdracht opslaan
+
       const response = await fetch("/api/interacties", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+        },
         body: JSON.stringify({
           session_id: sessionId,
           opdracht_nummer: OPDRACHT_NUMMER,
-          antwoord: antwoord,
+          antwoord: JUISTE_ANTWOORD,
         }),
       });
 
       if (!response.ok) {
-        throw new Error("Antwoord opslaan mislukt");
+        throw new Error("Opdracht opslaan mislukt");
       }
 
-      // Stap 2: eindtijd opslaan bij het juiste antwoord
-      if (juist) {
-        try {
-          const tijdResponse = await fetch("/api/opdracht-tijden", {
+      // Stap 2: eindtijd opslaan
+
+      try {
+        const tijdResponse = await fetch(
+          "/api/opdracht-tijden",
+          {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
+            headers: {
+              "Content-Type": "application/json",
+            },
             body: JSON.stringify({
               session_id: sessionId,
               opdracht_nummer: OPDRACHT_NUMMER,
               actie: "einde",
             }),
-          });
+          },
+        );
 
-          if (!tijdResponse.ok) {
-            const tijdFout = await tijdResponse.json().catch(() => null);
-            console.warn("Eindtijd kon niet worden opgeslagen:", tijdFout);
-          }
-        } catch (tijdFout) {
-          console.warn("Probleem bij tijdregistratie:", tijdFout);
+        if (!tijdResponse.ok) {
+          const tijdFout = await tijdResponse
+            .json()
+            .catch(() => null);
+
+          console.warn(
+            "Eindtijd kon niet worden opgeslagen:",
+            tijdFout,
+          );
         }
+
+      } catch (tijdFout) {
+        console.warn(
+          "Probleem bij tijdregistratie:",
+          tijdFout,
+        );
       }
 
-      // Stap 3: resultaat tonen
+      // Stap 3: feedback tonen
+
       setGecontroleerd(true);
+
     } catch (error) {
       console.error("Fout:", error);
       setFout(FEEDBACK.serverFout);
+
     } finally {
       setBezig(false);
     }
   }
 
   function opnieuw() {
-    setAntwoord("");
     setGecontroleerd(false);
+    setFout("");
   }
 
   return (
     <main className="op" style={kleuren}>
+
       <div className="opInhoud">
-        <p className="opLabel">Opdracht {OPDRACHT_NUMMER} van 5</p>
 
-        <h1 className="opTitel">Zoek de veer!</h1>
-        <p className="opPlaats">Boomgaard</p>
+        {/* OPDRACHTNUMMER */}
 
-        <p className="opUitleg">
-          <span aria-hidden="true"></span> Zoek het bord met 3 veren. Kijk
-          goed naar de kleuren!
+        <p className="opLabel">
+          Opdracht {OPDRACHT_NUMMER} van 5
         </p>
 
+        {/* TITEL EN LOCATIE */}
+
+        <h1 className="opTitel">
+          Maak Kiki weer compleet!
+        </h1>
+
+        <p className="opPlaats">
+          Boomgaard
+        </p>
+
+        {/* INSTRUCTIES */}
+
+        <p className="opUitleg">
+          Zoek de puzzelstukken en leg de kip
+          samen weer in elkaar.
+        </p>
+
+        {/* KIKI MET TEKSTBALLON */}
+
         <div className="opKiki">
+
           <Image
             src="/kiki.png"
             alt="Kiki de kip"
@@ -115,38 +157,28 @@ export default function Opdracht4Page() {
             height={90}
             className="opKikiAfbeelding"
           />
+
           <p className="opBel">
-            Ik ben een witte kip Welke veer is wit, net als ik?
+            Stukje voor stukje komen jullie dichter bij mijn gouden ei!
           </p>
+
         </div>
 
-        <div
-          className="opKeuzes opKeuzes3"
-          role="group"
-          aria-label="Kies de juiste veer"
-        >
-          {keuzes.map((nummer) => (
-            <button
-              type="button"
-              key={nummer}
-              className="opKeuze"
-              onClick={() => {
-                setAntwoord(String(nummer));
-                setGecontroleerd(false);
-              }}
-              disabled={bezig || gecontroleerd}
-              aria-pressed={antwoord === String(nummer)}
-              aria-label={`Veer ${nummer}`}
-            >
-              <span className="opGetal" aria-hidden="true">
-                {nummer}
-              </span>
-              <span className="opKeuzeNaam" aria-hidden="true">
-                Veer
-              </span>
-            </button>
-          ))}
+        {/* FOTO VAN DE KIPPENPUZZEL */}
+
+        <div className="opPuzzel">
+
+          <Image
+            src="/kippuzzel.png"
+            alt="De houten kippenpuzzel"
+            width={400}
+            height={300}
+            className="opPuzzelFoto"
+          />
+
         </div>
+
+        {/* FOUTMELDING */}
 
         {fout && (
           <p className="opFout" role="alert">
@@ -154,20 +186,26 @@ export default function Opdracht4Page() {
           </p>
         )}
 
+        {/* PRIMAIRE KNOP */}
+
         {!gecontroleerd && (
           <button
             type="button"
             className="knop"
-            onClick={controleerAntwoord}
-            disabled={!antwoord || bezig}
+            onClick={puzzelKlaar}
+            disabled={bezig}
           >
-            {bezig ? "Even kijken…" : "Controleer mijn antwoord"}
+            {bezig
+              ? "Even wachten…"
+              : "Wij hebben de puzzel gemaakt!"}
           </button>
         )}
 
+        {/* FEEDBACK */}
+
         {gecontroleerd && (
           <OpdrachtFeedback
-            juist={juist}
+            juist={true}
             symbool="🪶"
             symboolNaam="de veer"
             volgendeHref="/locatie/5"
@@ -175,9 +213,17 @@ export default function Opdracht4Page() {
           />
         )}
 
-        <Link href="/locatie/4" className="knopSecundair">
-          Terug naar de route
-        </Link>
+        {/* SECUNDAIRE KNOP */}
+
+        {!gecontroleerd && (
+          <Link
+            href="/locatie/4"
+            className="knopSecundair"
+          >
+            Terug naar de route
+          </Link>
+        )}
+
       </div>
     </main>
   );

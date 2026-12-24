@@ -568,3 +568,1422 @@
   font-size: 48px;
   line-height: 1;
 }
+
+/* KIPPENPUZZEL */
+
+.opPuzzel {
+  width: 100%;
+  padding: 14px;
+
+  box-sizing: border-box;
+
+  border: 2px solid var(--accent);
+  border-radius: 24px;
+
+  background-color: var(--kleur-kaart);
+}
+
+.opPuzzelFoto {
+  display: block;
+
+  width: 100%;
+  height: auto;
+
+  border-radius: 16px;
+  object-fit: contain;
+}
+
+/* =================================
+   OPDRACHT 3 - SPELREGELS
+================================= */
+
+.opEitjesRegels {
+  padding: 20px;
+
+  background-color: var(--kleur-kaart);
+  border: 2px solid var(--accent);
+  border-radius: 24px;
+
+  text-align: left;
+}
+
+.opEitjesRegelsTitel {
+  margin: 0 0 14px;
+
+  font-size: 23px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.opEitjesStappen {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  margin: 0;
+  padding-left: 26px;
+
+  font-size: 18px;
+  line-height: 1.45;
+}
+
+.opEitjesStappen li::marker {
+  font-weight: 700;
+  color: var(--kleur-tekst);
+}
+
+.opEitjesTip {
+  margin: 16px 0 0;
+  padding: 12px;
+
+  border-radius: 14px;
+  background-color: var(--accent-licht);
+
+  font-size: 16px;
+  line-height: 1.45;
+  font-weight: 600;
+}
+
+/* =================================
+   TIMERKAART
+================================= */
+
+.opTimerKaart {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: 16px;
+  padding: 24px;
+
+  background-color: white;
+  border: 2px solid var(--accent);
+  border-radius: 24px;
+}
+
+/* =================================
+   RONDE TIMER
+================================= */
+
+.opTimerCirkel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 150px;
+  height: 150px;
+
+  border-radius: 50%;
+
+  background: conic-gradient(
+    var(--kleur-oranje) var(--timer-voortgang),
+    var(--accent-licht) 0
+  );
+}
+
+.opTimerBinnen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  width: 132px;
+  height: 132px;
+
+  border-radius: 50%;
+  background-color: white;
+}
+
+.opTimerGetal {
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.opTimerEenheid {
+  margin-top: 6px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* =================================
+   LAATSTE 10 SECONDEN
+================================= */
+
+.opTimerBijnaKlaar {
+  background: conic-gradient(
+    var(--accent) var(--timer-voortgang),
+    var(--accent-licht) 0
+  );
+}
+
+.opTimerBijnaKlaar .opTimerGetal {
+  color: var(--kleur-fout);
+}
+
+/* =================================
+   EITJES EN TEKST
+================================= */
+
+.opTimerEitjes {
+  font-size: 38px;
+  line-height: 1.2;
+}
+
+.opTimerTekst {
+  margin: 0;
+
+  font-size: 20px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.opTimerTip {
+  margin: 0;
+
+  font-size: 17px;
+  line-height: 1.4;
+  text-align: center;
+}
+
+/* =================================
+   POP-UP - TIJD VOORBIJ
+================================= */
+
+.opTimerMelding {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+
+  width: calc(100% - 32px);
+  max-width: 400px;
+  max-height: 85dvh;
+
+  padding: 28px 24px;
+  box-sizing: border-box;
+  overflow-y: auto;
+
+  border: 3px solid var(--accent);
+  border-radius: 24px;
+
+  background-color: #fde8d8;
+  color: var(--kleur-tekst);
+
+  text-align: center;
+
+  animation: opTimerPop 0.35s ease-out;
+}
+
+/* Donkere achtergrond */
+
+.opTimerMelding::backdrop {
+  background-color: rgba(0, 0, 0, 0.55);
+}
+
+/* Inhoud van de pop-up */
+
+.opTimerMeldingInhoud {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: 20px;
+}
+
+.opTimerMeldingIcoon {
+  font-size: 48px;
+  line-height: 1;
+}
+
+.opTimerMelding .opFeedbackTitel {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.opTimerMelding .opFeedbackTekst {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.opTimerMelding .knop {
+  width: 100%;
+  min-height: 54px;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+
+/* =================================
+   ANIMATIE POP-UP
+================================= */
+
+@keyframes opTimerPop {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* =================================
+   KLEINE SMARTPHONES
+================================= */
+
+@media (max-width: 360px) {
+  .opEitjesRegels {
+    padding: 16px;
+  }
+
+  .opEitjesStappen {
+    font-size: 17px;
+  }
+
+  .opTimerKaart {
+    padding: 18px;
+  }
+
+  .opTimerCirkel {
+    width: 130px;
+    height: 130px;
+  }
+
+  .opTimerBinnen {
+    width: 114px;
+    height: 114px;
+  }
+
+  .opTimerGetal {
+    font-size: 40px;
+  }
+
+  .opTimerMelding {
+    padding: 20px;
+  }
+
+  .opTimerMelding .opFeedbackTitel {
+    font-size: 28px;
+  }
+
+  .opTimerMelding .opFeedbackTekst {
+    font-size: 18px;
+  }
+
+  .opTimerMeldingIcoon {
+    font-size: 40px;
+  }
+}
+
+/* =================================
+   TOEGANKELIJKHEID
+================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .opTimerMelding {
+    animation: none;
+  }
+}
+
+/* =========================================
+   OPDRACHT 5 - VOEL EN ONTDEK
+========================================= */
+
+
+/* =========================================
+   INSTRUCTIES
+========================================= */
+
+.opVoelUitleg {
+  text-align: left;
+  padding: 18px 16px;
+  margin-bottom: 12px;
+}
+
+.opVoelUitleg h2 {
+  margin: 0 0 14px;
+
+  color: #254b37;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.opVoelUitleg ol {
+  margin: 0;
+  padding-left: 22px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.opVoelUitleg li {
+  padding-left: 3px;
+
+  color: #254b37;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.opVoelUitleg li::marker {
+  font-weight: 700;
+}
+
+
+/* =========================================
+   KAART MET GEHEIME EITJES
+========================================= */
+
+.opVoelKaart {
+  background: #ffffff;
+
+  border: 2px solid var(--accent);
+  border-radius: 22px;
+
+  padding: 18px 14px;
+  margin: 0 0 12px;
+}
+
+.opVoelTitel {
+  margin: 0 0 18px;
+
+  color: #254b37;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.3;
+
+  text-align: center;
+}
+
+
+/* =========================================
+   DE DRIE EITJES
+========================================= */
+
+.opVoelEitjes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+
+  margin-bottom: 20px;
+}
+
+.opVoelEiGroep {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 0;
+}
+
+
+/* Witte eivorm */
+
+.opVoelEi {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  max-width: 78px;
+  aspect-ratio: 0.75;
+
+  background: #ffffff;
+
+  border: 2px solid var(--accent);
+  border-radius: 50% 50% 46% 46% / 65% 65% 35% 35%;
+
+  color: #254b37;
+  font-size: 34px;
+  font-weight: 700;
+
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+
+/* Gevonden eitje */
+
+.opVoelEiGevonden {
+  background: #4fa05f;
+  border-color: #4fa05f;
+  color: #ffffff;
+
+  animation: opVoelPop 0.4s ease;
+}
+
+
+/* Vinkje bij gevonden eitje */
+
+.opVoelVink {
+  position: absolute;
+  right: -5px;
+  bottom: -3px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 28px;
+  height: 28px;
+
+  background: #254b37;
+  color: #ffffff;
+
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+
+  font-size: 16px;
+  font-weight: 700;
+}
+
+
+/* =========================================
+   VOORTGANGSBALK
+========================================= */
+
+.opVoelVoortgang {
+  width: 100%;
+  height: 12px;
+
+  background: #e8eee6;
+  border-radius: 20px;
+
+  overflow: hidden;
+}
+
+.opVoelVoortgangBalk {
+  height: 100%;
+
+  background: #4fa05f;
+  border-radius: 20px;
+
+  transition: width 0.4s ease;
+}
+
+.opVoelVoortgangTekst {
+  margin: 12px 0 0;
+
+  color: #254b37;
+  font-size: 16px;
+  font-weight: 600;
+
+  text-align: center;
+}
+
+
+/* =========================================
+   CIJFERS KIEZEN
+========================================= */
+
+.opVoelKeuzes {
+  margin-top: 6px;
+  margin-bottom: 16px;
+}
+
+.opVoelVraag {
+  margin: 0 0 16px;
+
+  color: #254b37;
+  font-size: 21px;
+  line-height: 1.3;
+  font-weight: 700;
+
+  text-align: center;
+}
+
+.opVoelCijfers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.opVoelCijfer {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 64px;
+  padding: 10px;
+
+  background: #ffffff;
+
+  border: 2px solid #b2d3b9;
+  border-radius: 16px;
+
+  color: #254b37;
+  font-family: inherit;
+  font-size: 30px;
+  font-weight: 700;
+
+  box-shadow: 0 3px 0 #b2d3b9;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+
+/* Gekozen cijfer vóór bevestiging */
+
+.opVoelCijfer[aria-pressed="true"] {
+  background: #c4e6cc;
+
+  border-color: #254b37;
+
+  box-shadow: 0 3px 0 #254b37;
+}
+
+
+/* Indrukken van een cijfer */
+
+.opVoelCijfer:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: none;
+}
+
+.opVoelCijfer:focus-visible {
+  outline: 3px solid #254b37;
+  outline-offset: 3px;
+}
+
+
+/* Reeds gevonden cijfer */
+
+.opVoelCijferGevonden {
+  background: #4fa05f;
+
+  border-color: #4fa05f;
+
+  color: #ffffff;
+  box-shadow: none;
+
+  cursor: default;
+}
+
+.opVoelCijferVink {
+  position: absolute;
+  top: 6px;
+  right: 9px;
+
+  font-size: 16px;
+  color: #ffffff;
+}
+
+.opVoelCijfer:disabled {
+  cursor: default;
+}
+
+
+/* =========================================
+   BEVESTIGING JUIST CIJFER
+========================================= */
+
+.opVoelJuistTekst {
+  margin: 16px 0 0;
+  padding: 12px;
+
+  background: #ffffff;
+  border-radius: 12px;
+
+  color: #254b37;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.5;
+
+  text-align: center;
+}
+
+
+/* =========================================
+   PRIMAIRE BEVESTIGINGSKNOP
+========================================= */
+
+.opVoelBevestig {
+  width: 100%;
+
+  margin-top: 20px;
+}
+
+
+/* =========================================
+   BEZIG MET OPSLAAN
+========================================= */
+
+.opVoelBezig {
+  margin: 10px 0;
+
+  color: #254b37;
+  font-size: 16px;
+  font-weight: 600;
+
+  text-align: center;
+}
+
+
+/* =========================================
+   CENTRALE FOUTMELDING
+========================================= */
+
+.opVoelMelding {
+  position: fixed;
+  inset: 0;
+
+  margin: auto;
+  padding: 0;
+
+  width: calc(100% - 32px);
+  max-width: 360px;
+  max-height: calc(100dvh - 32px);
+
+  box-sizing: border-box;
+  overflow-y: auto;
+
+  background: #fff0e3;
+
+  border: 2px solid #e86f6f;
+  border-radius: 24px;
+
+  color: #254b37;
+}
+
+
+/* Donkere achtergrond */
+
+.opVoelMelding::backdrop {
+  background: rgba(0, 0, 0, 0.55);
+}
+
+
+/* Animatie bij openen */
+
+.opVoelMelding[open] {
+  animation: opVoelPop 0.3s ease;
+}
+
+
+/* Inhoud van de foutmelding */
+
+.opVoelMeldingInhoud {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+
+  padding: 24px 20px;
+
+  text-align: center;
+}
+
+
+/* Kiki in de melding */
+
+.opVoelMeldingKiki {
+  width: 90px;
+  height: auto;
+
+  object-fit: contain;
+}
+
+
+/* Titel van de melding */
+
+.opVoelMeldingInhoud h2 {
+  margin: 0;
+
+  color: #254b37;
+  font-size: 28px;
+  font-weight: 800;
+}
+
+
+/* Duidelijke tekst */
+
+.opVoelMeldingInhoud p {
+  margin: 0;
+
+  color: #254b37;
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+
+/* Opnieuw proberen */
+
+.opVoelMeldingInhoud .knop {
+  width: 100%;
+  margin: 0;
+}
+
+
+/* =========================================
+   ANIMATIE
+========================================= */
+
+@keyframes opVoelPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+
+/* =========================================
+   KLEINE MOBIELE SCHERMEN
+========================================= */
+
+@media (max-width: 380px) {
+
+  .opVoelUitleg {
+    padding: 15px;
+  }
+
+  .opVoelUitleg h2 {
+    font-size: 18px;
+  }
+
+  .opVoelUitleg li {
+    font-size: 16px;
+  }
+
+  .opVoelKaart {
+    padding: 16px 12px;
+  }
+
+  .opVoelTitel {
+    font-size: 20px;
+  }
+
+  .opVoelEitjes {
+    gap: 8px;
+  }
+
+  .opVoelEi {
+    max-width: 66px;
+    font-size: 30px;
+  }
+
+  .opVoelVoortgangTekst {
+    font-size: 15px;
+  }
+
+  .opVoelVraag {
+    font-size: 19px;
+  }
+
+  .opVoelCijfer {
+    min-height: 58px;
+    font-size: 26px;
+  }
+
+  .opVoelCijfers {
+    gap: 10px;
+  }
+
+  .opVoelMeldingInhoud {
+    padding: 22px 18px;
+  }
+
+}
+
+
+/* =========================================
+   TOEGANKELIJKHEID - MINDER BEWEGING
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .opVoelEi,
+  .opVoelCijfer,
+  .opVoelVoortgangBalk {
+    transition: none;
+  }
+
+  .opVoelEiGevonden,
+  .opVoelMelding[open] {
+    animation: none;
+  }
+
+}
+
+/* =========================================
+   OPDRACHT 5 - VOEL EN ONTDEK
+========================================= */
+
+
+/* =========================================
+   INSTRUCTIES
+========================================= */
+
+.opVoelUitleg {
+  text-align: left;
+  padding: 18px 16px;
+  margin-bottom: 12px;
+}
+
+.opVoelUitleg h2 {
+  margin: 0 0 14px;
+
+  color: #254b37;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.opVoelUitleg ol {
+  margin: 0;
+  padding-left: 22px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.opVoelUitleg li {
+  padding-left: 3px;
+
+  color: #254b37;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.opVoelUitleg li::marker {
+  font-weight: 700;
+}
+
+
+/* =========================================
+   KAART MET GEHEIME EITJES
+========================================= */
+
+.opVoelKaart {
+  background: #ffffff;
+
+  border: 2px solid var(--accent);
+  border-radius: 22px;
+
+  padding: 18px 14px;
+  margin: 0 0 12px;
+}
+
+.opVoelTitel {
+  margin: 0 0 18px;
+
+  color: #254b37;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.3;
+
+  text-align: center;
+}
+
+
+/* =========================================
+   DE DRIE EITJES
+========================================= */
+
+.opVoelEitjes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+
+  margin-bottom: 20px;
+}
+
+.opVoelEiGroep {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 0;
+}
+
+
+/* Witte eivorm */
+
+.opVoelEi {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  max-width: 78px;
+  aspect-ratio: 0.75;
+
+  background: #ffffff;
+
+  border: 2px solid var(--accent);
+  border-radius: 50% 50% 46% 46% / 65% 65% 35% 35%;
+
+  color: #254b37;
+  font-size: 34px;
+  font-weight: 700;
+
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+
+/* Gevonden eitje */
+
+.opVoelEiGevonden {
+  background: #4fa05f;
+  border-color: #4fa05f;
+  color: #ffffff;
+
+  animation: opVoelPop 0.4s ease;
+}
+
+
+/* Vinkje bij een gevonden eitje */
+
+.opVoelVink {
+  position: absolute;
+  right: -5px;
+  bottom: -3px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 28px;
+  height: 28px;
+
+  background: #254b37;
+  color: #ffffff;
+
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+
+  font-size: 16px;
+  font-weight: 700;
+}
+
+
+/* =========================================
+   VOORTGANGSBALK
+========================================= */
+
+.opVoelVoortgang {
+  width: 100%;
+  height: 12px;
+
+  background: #e8eee6;
+  border-radius: 20px;
+
+  overflow: hidden;
+}
+
+.opVoelVoortgangBalk {
+  height: 100%;
+
+  background: #4fa05f;
+  border-radius: 20px;
+
+  transition: width 0.4s ease;
+}
+
+.opVoelVoortgangTekst {
+  margin: 12px 0 0;
+
+  color: #254b37;
+  font-size: 16px;
+  font-weight: 600;
+
+  text-align: center;
+}
+
+
+/* =========================================
+   CIJFERS KIEZEN
+========================================= */
+
+.opVoelKeuzes {
+  margin-top: 6px;
+  margin-bottom: 20px;
+}
+
+.opVoelVraag {
+  margin: 0 0 7px;
+
+  color: #254b37;
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.3;
+
+  text-align: center;
+}
+
+.opVoelKeuzeUitleg {
+  margin: 0 0 16px;
+
+  color: #254b37;
+  font-size: 16px;
+  line-height: 1.5;
+
+  text-align: center;
+}
+
+.opVoelCijfers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+
+/* Cijferknoppen */
+
+.opVoelCijfer {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 70px;
+  padding: 10px;
+
+  background: #ffffff;
+
+  border: 2px solid #b2d3b9;
+  border-radius: 16px;
+
+  color: #254b37;
+  font-family: inherit;
+  font-size: 30px;
+  font-weight: 700;
+
+  box-shadow: 0 3px 0 #b2d3b9;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.opVoelCijfer:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: none;
+
+  background: #c4e6cc;
+  border-color: #4fa05f;
+}
+
+.opVoelCijfer:focus-visible {
+  outline: 3px solid #254b37;
+  outline-offset: 3px;
+}
+
+
+/* Gevonden cijfer */
+
+.opVoelCijferGevonden {
+  background: #4fa05f;
+  border-color: #4fa05f;
+
+  color: #ffffff;
+  box-shadow: none;
+
+  cursor: default;
+}
+
+.opVoelCijferVink {
+  position: absolute;
+  top: 6px;
+  right: 9px;
+
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.opVoelCijfer:disabled {
+  cursor: default;
+}
+
+
+/* =========================================
+   BEZIG MET OPSLAAN
+========================================= */
+
+.opVoelBezig {
+  margin: 10px 0;
+
+  color: #254b37;
+  font-size: 16px;
+  font-weight: 600;
+
+  text-align: center;
+}
+
+
+/* =========================================
+   CENTRALE FEEDBACKMELDING
+========================================= */
+
+.opVoelMelding {
+  position: fixed;
+  inset: 0;
+
+  margin: auto;
+  padding: 0;
+
+  width: calc(100% - 32px);
+  max-width: 360px;
+  max-height: calc(100dvh - 32px);
+
+  box-sizing: border-box;
+  overflow-y: auto;
+
+  border-radius: 24px;
+
+  color: #254b37;
+
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
+}
+
+
+/* Positieve feedback */
+
+.opVoelMeldingJuist {
+  background: #e5f2df;
+  border: 2px solid #4fa05f;
+}
+
+
+/* Negatieve feedback */
+
+.opVoelMeldingFout {
+  background: #fff0e3;
+  border: 2px solid #e86f6f;
+}
+
+
+/* Verduisterde achtergrond */
+
+.opVoelMelding::backdrop {
+  background: rgba(0, 0, 0, 0.55);
+}
+
+
+/* Animatie bij openen */
+
+.opVoelMelding[open] {
+  animation: opVoelPop 0.3s ease;
+}
+
+
+/* =========================================
+   INHOUD VAN DE FEEDBACK
+========================================= */
+
+.opVoelMeldingInhoud {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+
+  padding: 28px 22px;
+
+  text-align: center;
+}
+
+
+/* Groot groen vinkje */
+
+.opVoelSuccesIcoon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 76px;
+  height: 76px;
+
+  background: #4fa05f;
+  color: #ffffff;
+
+  border-radius: 50%;
+
+  font-size: 42px;
+  font-weight: 700;
+}
+
+
+/* Kiki bij verkeerd antwoord */
+
+.opVoelMeldingKiki {
+  width: 90px;
+  height: auto;
+
+  object-fit: contain;
+}
+
+
+/* Titel van de feedback */
+
+.opVoelMeldingInhoud h2 {
+  margin: 0;
+
+  color: #254b37;
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+
+/* Grote duidelijke feedbacktekst */
+
+.opVoelMeldingInhoud p {
+  margin: 0;
+
+  color: #254b37;
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+
+/* Primaire knop in feedback */
+
+.opVoelMeldingInhoud .knop {
+  width: 100%;
+  margin: 0;
+}
+
+
+/* =========================================
+   ANIMATIE
+========================================= */
+
+@keyframes opVoelPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+
+/* =========================================
+   MOBIELE SCHERMEN
+========================================= */
+
+@media (max-width: 380px) {
+
+  .opVoelUitleg {
+    padding: 15px;
+  }
+
+  .opVoelUitleg h2 {
+    font-size: 18px;
+  }
+
+  .opVoelUitleg li {
+    font-size: 16px;
+  }
+
+  .opVoelKaart {
+    padding: 16px 12px;
+  }
+
+  .opVoelTitel {
+    font-size: 20px;
+  }
+
+  .opVoelEitjes {
+    gap: 8px;
+  }
+
+  .opVoelEi {
+    max-width: 66px;
+    font-size: 30px;
+  }
+
+  .opVoelVoortgangTekst {
+    font-size: 15px;
+  }
+
+  .opVoelVraag {
+    font-size: 19px;
+  }
+
+  .opVoelKeuzeUitleg {
+    font-size: 15px;
+  }
+
+  .opVoelCijfer {
+    min-height: 60px;
+    font-size: 26px;
+  }
+
+  .opVoelCijfers {
+    gap: 10px;
+  }
+
+  .opVoelMeldingInhoud {
+    padding: 24px 18px;
+  }
+
+  .opVoelMeldingInhoud h2 {
+    font-size: 25px;
+  }
+
+  .opVoelMeldingInhoud p {
+    font-size: 16px;
+  }
+
+}
+
+
+/* =========================================
+   TOEGANKELIJKHEID
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .opVoelEi,
+  .opVoelCijfer,
+  .opVoelVoortgangBalk {
+    transition: none;
+  }
+
+  .opVoelEiGevonden,
+  .opVoelMelding[open] {
+    animation: none;
+  }
+
+}
